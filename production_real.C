@@ -68,7 +68,7 @@ void production_real_pair(int ix_sel, int iy_sel)
 
     //
     TChain *ch = new TChain("tree");
-    ch->Add("qcal.root"); 
+    ch->Add("qcal/qcal.root"); 
     UShort_t ix;
     UShort_t iy;
     UShort_t il;
@@ -153,7 +153,7 @@ void production_real_pair(int ix_sel, int iy_sel)
     compute(m_Jpsi,  c_Jpsi,  0.06,     false, m_Jpsi);
 
     // ---------- Save to CSV ----------
-    ofstream file(Form("signal_ix%d_iy%d_npot5e21.csv", ix_sel, iy_sel));
+    ofstream file(Form("output/signal_ix%d_iy%d_npot5e21.csv", ix_sel, iy_sel));
 
     for (int i = 0; i < num; i++) 
     {

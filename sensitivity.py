@@ -10,23 +10,24 @@ from matplotlib import rc
 #figure(figsize=(9, 7.5), dpi=200)
 figure(figsize=(12, 9), dpi=200)
 
-#data_2l_1p58e19 = pd.read_csv('signal_npot1p58e19.csv',header=None)
-data_2l_1p58e19 = pd.read_csv('csv_jpsi1p7e-6/signal_npot1p58e19.csv',header=None)
-#data_2l_5e21 = pd.read_csv('signal_npot5e21.csv',header=None)
-data_2l_5e21 = pd.read_csv('csv_jpsi1p7e-6/signal_npot5e21.csv',header=None)
-fermini = pd.read_csv('fermini.csv',header=None)
-miniboone = pd.read_csv('miniboone.csv',header=None)
-lsnd = pd.read_csv('lsnd.csv',header=None)
-slac = pd.read_csv('slac.csv',header=None)
-colliders = pd.read_csv('colliders.csv',header=None)
-milliqan = pd.read_csv('milliqan.csv',header=None)
-argoneut = pd.read_csv('argoneut_sort.csv',header=None)
-bebc = pd.read_csv('bebc.csv',header=None)
-charmii = pd.read_csv('charmii.csv',header=None)
-na64 = pd.read_csv('NA64mu_5e13EOT_epsilon_vs_mchi_GeV.txt',header=None)
-formosa = pd.read_csv('FORMOSA.csv',header=None)
-mq_run3 = pd.read_csv('mq_run3.csv',header=None)
-sensei = pd.read_csv('sensei.csv',header=None)
+#data_2l_1p58e19 = pd.read_csv('output/signal_npot1p58e19.csv',header=None)
+#data_2l_1p58e19 = pd.read_csv('output/csv_jpsi1p7e-6/signal_npot1p58e19.csv',header=None)
+#data_2l_5e21 = pd.read_csv('output/signal_npot5e21.csv',header=None)
+data_2l_5e21 = pd.read_csv('output/signal_ix0_iy0_npot5e21.csv',header=None)
+#data_2l_5e21 = pd.read_csv('output/csv_jpsi1p7e-6/signal_npot5e21.csv',header=None)
+fermini = pd.read_csv('others/fermini.csv',header=None)
+miniboone = pd.read_csv('others/miniboone.csv',header=None)
+lsnd = pd.read_csv('others/lsnd.csv',header=None)
+slac = pd.read_csv('others/slac.csv',header=None)
+colliders = pd.read_csv('others/colliders.csv',header=None)
+milliqan = pd.read_csv('others/milliqan.csv',header=None)
+argoneut = pd.read_csv('others/argoneut_sort.csv',header=None)
+bebc = pd.read_csv('others/bebc.csv',header=None)
+charmii = pd.read_csv('others/charmii.csv',header=None)
+na64 = pd.read_csv('others/NA64mu_5e13EOT_epsilon_vs_mchi_GeV.txt',header=None)
+formosa = pd.read_csv('others/FORMOSA.csv',header=None)
+mq_run3 = pd.read_csv('others/mq_run3.csv',header=None)
+sensei = pd.read_csv('others/sensei.csv',header=None)
 
 x = np.arange(0.01, 2.01, 2.0/501)
 y = np.geomspace(10**(-5), 1, num=501)
@@ -35,7 +36,7 @@ plt.contour(x, y, data_2l_5e21, [77], colors = 'red', linewidths=2) #77 is when 
 plt.plot(10, 5, color = 'red', label='SUBMET expected ($\mathrm{N}_\mathrm{POT} =  5 \\times 10^{21}$)', ls='-')  #label='SUBMET (DCR=500 Hz,  $\mathrm{N}_\mathrm{POT} =  5 \\times    10^{21}$)', ls='-')
 
 #plt.contour(x, y, data_2l_1p58e19, [7], colors = 'blue', linestyles = 'dashed', linewidths=2) #s=7 is for b=7
-plt.contour(x, y, data_2l_1p58e19, [5], colors = 'blue', linestyles = 'dashed', linewidths=2) #s=5 is for b=3
+#plt.contour(x, y, data_2l_1p58e19, [5], colors = 'blue', linestyles = 'dashed', linewidths=2) #s=5 is for b=3
 plt.plot(10, 5, color = 'blue', label='SUBMET expected ($\mathrm{N}_\mathrm{POT} =  1.6 \\times 10^{19}$)', ls='--')  #label='SUBMET (DCR=500 Hz,  $\mathrm{N}_\mathrm{POT} =  5 \\times    10^{21}$)', ls='-')
 
 
