@@ -33,13 +33,27 @@ const double PI = 3.141592653589793;
 ///-----------------------------------------------------------------------------
 /// Functions
 ///-----------------------------------------------------------------------------
-double I_3(double z, double x) 
+//----------------------------------------------------------
+// Eq. (2) of PRD 100, 015043 (2019)
+//
+//          2                         (1-z)^3 (2x+z)
+// I3(x) = -- ∫_1^{4x} dz √(1 - 4x/z) --------------
+//         3π                               z^2
+//----------------------------------------------------------
+double I3(double z, double x) 
 {
 	return 2./(3.*PI) * sqrt(1. - 4.*x/z) * pow(1. - z, 3.) * (2.*x + z) / (z*z);
 }
 
 
-double I_2(double x, double y) 
+//----------------------------------------------------------
+// Eq. (4) of PRD 100, 015043 (2019)
+//
+//            (1+2x)√(1-4x)
+// I2(x, y) = -------------
+//            (1+2y)√(1-4y)
+//----------------------------------------------------------
+double I2(double x, double y) 
 {
 	return ((1. + 2.*x)*sqrt(1. - 4.*x)) / ((1. + 2.*y)*sqrt(1. - 4.*y));
 }
@@ -56,14 +70,14 @@ double dl(double x)
 	const double h = (b - a) / N;
 
 
-	double sum = I_3(a, x) + I_3(b, x);
+	double sum = I3(a, x) + I3(b, x);
 
 	for ( int i = 1; i < N; i++ ) 
 	{
 		const double z = a + h*i;
 
-		if ( i % 2 == 0 ) sum += 2. * I_3(z, x);
-		else              sum += 4. * I_3(z, x);
+		if ( i % 2 == 0 ) sum += 2. * I3(z, x);
+		else              sum += 4. * I3(z, x);
 	}
 
 	return sum * h / 3.;
@@ -179,7 +193,7 @@ void production_real_pair(int ix_sel, int iy_sel)
 				}
 				else 
 				{
-					val = common * I_2((m*m)/(m_res*m_res), (m_e*m_e)/(m_res*m_res));
+					val = common * I2((m*m)/(m_res*m_res), (m_e*m_e)/(m_res*m_res));
 				}
 
 				total[n][col] += val;
